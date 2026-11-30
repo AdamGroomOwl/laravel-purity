@@ -107,7 +107,10 @@ class RenameFilterableFieldsTest extends TestCase
 
         Route::get('/books', function () use ($book) {
             return $book::filterFields(['book_title', 'description'])
-                ->renamedFilterFields(['name' => 'book_title'])
+                ->renamedFilterFields([
+                    'name'        => 'book_title',
+                    'description' => 'description',
+                ])
                 ->filter()
                 ->get();
         });
